@@ -112,7 +112,17 @@ header nav a:hover, header nav a[aria-current="page"] { color: var(--text); }
 .lead { font-size: 22px; line-height: 1.5; color: var(--text); margin: 0 0 10px; max-width: 34ch; }
 .sub { color: var(--dim); margin: 0 0 28px; }
 .download { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.stores { display: flex; gap: 12px; flex-wrap: wrap; }
+/* One "Download the app" button (only on a phone, see index.html), the two store badges under it. */
+.button.get-app { display: none; font-size: 20px; padding: 16px 30px; }
+.has-store .button.get-app { display: inline-block; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; }
+.badge {
+  display: inline-flex; flex-direction: column; justify-content: center; min-width: 150px; height: 48px; padding: 0 14px;
+  background: #000; color: #fff; text-decoration: none; border: 1px solid #5c6669; border-radius: 9px; line-height: 1.1;
+}
+.badge small { font-size: 11px; }
+.badge b { font-size: 19px; font-weight: 600; letter-spacing: -0.2px; }
+.badge:hover { border-color: #c9cfd1; color: #fff; }
 .button {
   display: inline-block; background: var(--steel); color: var(--ink); font-weight: 700; font-size: 18px;
   text-decoration: none; border-radius: 12px; padding: 14px 22px; border: 1px solid var(--steel-dark);
@@ -125,11 +135,12 @@ header nav a:hover, header nav a[aria-current="page"] { color: var(--text); }
 .where-link span { border-bottom: 1px solid var(--steel-dark); }
 .where-link:hover span { border-bottom-color: var(--text); }
 .where { scroll-margin-top: 12px; }
-/* Phones: the two buttons stack at full width, so they line up. */
+/* Phones: the button runs full width, the badges centred under it. */
 @media (max-width: 460px) {
   .download { align-items: stretch; }
-  .stores { flex-direction: column; }
-  .stores .button { text-align: center; justify-content: center; }
+  .get-app { text-align: center; }
+  .badges { justify-content: center; }
+  .stores-note { text-align: center; }
 }
 
 /* Sections below the sign. */
