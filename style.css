@@ -121,12 +121,10 @@ header nav a:hover, header nav a[aria-current="page"] { color: var(--text); }
 .badge { display: inline-block; line-height: 0; border-radius: 9px; }
 .badge img { height: 48px; width: auto; }
 .badge:hover { opacity: 0.85; }
-/* On a phone (the button is shown) the button takes the full width and the two badges sit smaller,
-   centered under it, so the block looks even although the badges differ in width. */
+/* On a phone (the button is shown) the button takes the full width and the two badges sit smaller
+   under it, on the button's left edge, like the text above. */
 .has-store .download { width: 100%; max-width: 520px; }
-.has-store .badges { justify-content: center; }
 .has-store .badge img { height: 36px; }
-.has-store .stores-note { text-align: center; }
 .button {
   display: inline-block; background: var(--steel); color: var(--ink); font-weight: 700; font-size: 18px;
   text-decoration: none; border-radius: 12px; padding: 14px 22px; border: 1px solid var(--steel-dark);
