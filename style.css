@@ -126,6 +126,7 @@ header nav a:hover, header nav a[aria-current="page"] { color: var(--text); }
 .has-store .download { width: 100%; max-width: 520px; }
 .has-store .badges { justify-content: center; }
 .has-store .badge img { height: 40px; }
+.has-store .stores-note { text-align: center; }
 .button {
   display: inline-block; background: var(--steel); color: var(--ink); font-weight: 700; font-size: 18px;
   text-decoration: none; border-radius: 12px; padding: 14px 22px; border: 1px solid var(--steel-dark);
