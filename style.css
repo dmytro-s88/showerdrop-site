@@ -111,8 +111,8 @@ header nav a:hover, header nav a[aria-current="page"] { color: var(--text); }
 
 .lead { font-size: 22px; line-height: 1.5; color: var(--text); margin: 0 0 10px; max-width: 34ch; }
 .sub { color: var(--dim); margin: 0 0 28px; }
-/* One "Download the app" button (only on a phone, see index.html), the two store badges under it:
-   the block is as wide as the badges and the button fills that width, so all three line up. */
+/* One "Download the app" button (only on a phone, see index.html), the two store badges under it.
+   On a computer only the badges show, at full size. */
 .download { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: fit-content; }
 .button.get-app { display: none; font-size: 20px; padding: 16px 20px; text-align: center; }
 .has-store .button.get-app { display: block; }
@@ -121,6 +121,11 @@ header nav a:hover, header nav a[aria-current="page"] { color: var(--text); }
 .badge { display: inline-block; line-height: 0; border-radius: 9px; }
 .badge img { height: 48px; width: auto; }
 .badge:hover { opacity: 0.85; }
+/* On a phone (the button is shown) the button takes the full width and the two badges sit smaller,
+   centered under it, so the block looks even although the badges differ in width. */
+.has-store .download { width: 100%; max-width: 520px; }
+.has-store .badges { justify-content: center; }
+.has-store .badge img { height: 40px; }
 .button {
   display: inline-block; background: var(--steel); color: var(--ink); font-weight: 700; font-size: 18px;
   text-decoration: none; border-radius: 12px; padding: 14px 22px; border: 1px solid var(--steel-dark);
