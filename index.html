@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261017c">
+  <link rel="stylesheet" href="style.css?v=20261208a">
 </head>
 <body class="home-page">
   <header>
@@ -40,12 +40,10 @@
         <p class="sub" data-i18n="sub">Your credits, any truck stop. Free, no money changes hands.</p>
         <div class="download">
           <div class="stores">
-            <a class="button" href="https://github.com/dmytro-s88/showerdrop-site/releases/latest/download/ShowerDrop.apk" data-i18n="download">Download for Android</a>
-            <span class="button button-soon" role="note" aria-label="iPhone: coming soon">
-              <span>iPhone</span> <span class="soon" data-i18n="soon">Coming soon</span>
-            </span>
+            <a class="button" href="https://apps.apple.com/us/app/showerdrop/id6840464691">App Store</a>
+            <a class="button" href="https://play.google.com/store/apps/details?id=app.showerdrop">Google Play</a>
           </div>
-          <span id="release" data-i18n="release.default">Beta · latest version</span>
+          <span class="stores-note" data-i18n="stores.note">Free · iPhone and Android · USA</span>
         </div>
         <a class="where-link" href="#where" id="where-link"><i aria-hidden="true"></i><span>Works at 1,685 truck stops in 45 states</span></a>
       </div>
@@ -107,15 +105,16 @@
       </div>
     </section>
 
-    <section class="install">
-      <h2 data-i18n="install.h">Installing the beta</h2>
-      <ol>
-        <li data-i18n-html="install.1">Tap <b>Download for Android</b> on your phone and open the file when it finishes.</li>
-        <li data-i18n-html="install.2">If Android asks, allow your browser to install apps (once).</li>
-        <li data-i18n-html="install.3">If Google Play Protect warns that the app is unknown, tap <b>More details → Install anyway</b>. The beta isn't in the Play Store yet.</li>
-        <li data-i18n-html="install.4">New versions install over the old one; your account stays.</li>
-      </ol>
-      <p class="note" data-i18n-html="note">ShowerDrop is in beta for Android. Questions: <a href="mailto:support@showerdrop.app">support@showerdrop.app</a></p>
+    <section class="get">
+      <h2 data-i18n="get.h">Get the app</h2>
+      <div class="download">
+        <div class="stores">
+          <a class="button" href="https://apps.apple.com/us/app/showerdrop/id6840464691">App Store</a>
+          <a class="button" href="https://play.google.com/store/apps/details?id=app.showerdrop">Google Play</a>
+        </div>
+        <span class="stores-note" data-i18n="stores.note">Free · iPhone and Android · USA</span>
+      </div>
+      <p class="note" data-i18n-html="note">Questions: <a href="mailto:support@showerdrop.app">support@showerdrop.app</a></p>
     </section>
   </main>
 
@@ -125,7 +124,7 @@
     <p class="company">© 2026 Whistle Stop Labs LLC. ShowerDrop is a product of Whistle Stop Labs LLC, Cumming, Georgia, USA.</p>
   </footer>
 
-  <script src="i18n.js?v=20261017b"></script>
+  <script src="i18n.js?v=20261208a"></script>
   <script>
     // "See it in action": both phones play together while on screen, and restart together, so the code
     // the donor sends lands on the receiver's phone at the same moment. Reduced motion: controls instead.
@@ -164,7 +163,7 @@
         document.getElementById('where-chains').innerHTML = CHAINS.map((c, i) => `<span><i class="c${i}"></i><b>${n(counts.chains[i])}</b> ${c}</span>`).join('');
         if (picked) show(picked);
       };
-      fetch('stops-map.json?v=20261018a').then((r) => r.ok ? r.json() : null).then((c) => { if (c) { counts = c; texts(); } }).catch(() => {});
+      fetch('stops-map.json?v=20261208a').then((r) => r.ok ? r.json() : null).then((c) => { if (c) { counts = c; texts(); } }).catch(() => {});
       // The dots are small on a phone: a tap picks the nearest one within reach.
       const show = (dot) => {
         picked = dot;
@@ -191,7 +190,7 @@
         }
         if (best) show(best);
       };
-      const load = () => fetch('stops-map.svg?v=20261018a').then((r) => r.ok ? r.text() : Promise.reject(r.status)).then((t) => {
+      const load = () => fetch('stops-map.svg?v=20261208a').then((r) => r.ok ? r.text() : Promise.reject(r.status)).then((t) => {
         box.innerHTML = t;
         svg = box.querySelector('svg');
         svg.addEventListener('click', onTap);
@@ -199,25 +198,6 @@
       document.addEventListener('langchange', texts);
       new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '600px' }).observe(box);
     })();
-  </script>
-  <script>
-    // Show which version the button downloads (the newest GitHub release). Without it the button still works.
-    let release = null;
-    const showRelease = () => {
-      if (!release) return;
-      const date = new Date(release.date).toLocaleDateString(siteI18n.lang, { month: 'short', day: 'numeric' });
-      document.getElementById('release').textContent = siteI18n.t('release.fmt', { v: release.version, mb: release.mb, date });
-    };
-    document.addEventListener('langchange', showRelease);
-    fetch('https://api.github.com/repos/dmytro-s88/showerdrop-site/releases/latest')
-      .then((r) => r.ok ? r.json() : null)
-      .then((rel) => {
-        const apk = rel && rel.assets.find((a) => a.name === 'ShowerDrop.apk');
-        if (!apk) return;
-        release = { version: rel.tag_name.replace(/^v/, ''), mb: Math.round(apk.size / 1048576), date: rel.published_at };
-        showRelease();
-      })
-      .catch(() => {});
   </script>
   <!-- Cloudflare Web Analytics: visit counts without cookies (see the privacy policy). -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0a4ad861242cfab0a79b73c1f3371"}'></script>
