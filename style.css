@@ -111,11 +111,12 @@ header nav a:hover, header nav a[aria-current="page"] { color: var(--text); }
 
 .lead { font-size: 22px; line-height: 1.5; color: var(--text); margin: 0 0 10px; max-width: 34ch; }
 .sub { color: var(--dim); margin: 0 0 28px; }
-.download { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-/* One "Download the app" button (only on a phone, see index.html), the two store badges under it. */
-.button.get-app { display: none; font-size: 20px; padding: 16px 30px; }
-.has-store .button.get-app { display: inline-block; }
-.badges { display: flex; gap: 10px; flex-wrap: wrap; }
+/* One "Download the app" button (only on a phone, see index.html), the two store badges under it:
+   the block is as wide as the badges and the button fills that width, so all three line up. */
+.download { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: fit-content; }
+.button.get-app { display: none; font-size: 20px; padding: 16px 20px; text-align: center; }
+.has-store .button.get-app { display: block; }
+.badges { display: flex; gap: 10px; }
 /* The official Apple and Google badges, the same height (Google's transparent margin trimmed off). */
 .badge { display: inline-block; line-height: 0; border-radius: 9px; }
 .badge img { height: 48px; width: auto; }
@@ -132,12 +133,9 @@ header nav a:hover, header nav a[aria-current="page"] { color: var(--text); }
 .where-link span { border-bottom: 1px solid var(--steel-dark); }
 .where-link:hover span { border-bottom-color: var(--text); }
 .where { scroll-margin-top: 12px; }
-/* Phones: the button runs full width, the badges centred under it. */
-@media (max-width: 460px) {
-  .download { align-items: stretch; }
-  .get-app { text-align: center; }
-  .badges { justify-content: center; }
-  .stores-note { text-align: center; }
+/* Small phones (320 px wide): smaller badges, so the two still fit side by side. */
+@media (max-width: 360px) {
+  .badge img { height: 40px; }
 }
 
 /* Sections below the sign. */
